@@ -26,7 +26,7 @@ xattr -d com.apple.quarantine ~/Downloads/browserstack-local.sh
 ```bash
 ~/Downloads/browserstack-local.sh
 ```
-Paste your Access Key when asked (nothing shows as you paste, that is normal). You are asked once; the key is saved for next time.
+Paste your Access Key when asked (nothing shows as you paste, that is normal). It then asks `Save this key for next time? [y/N]`. The key is asked every run unless you start with `--saved-key`.
 
 When you see **Tunnel CONNECTED**:
 1. Keep the Terminal window open.
@@ -45,7 +45,7 @@ pkill -9 -f BrowserStackLocal; ~/Downloads/browserstack-local.sh
 - Detects Apple Silicon or Intel and **downloads the right binary** into `~/.browserstack/` (only if it is not already there)
 - Makes the binary runnable and clears the macOS quarantine flag
 - **Stops any old BrowserStackLocal process** before starting
-- Reads your Access Key from `BROWSERSTACK_ACCESS_KEY`, or the saved key, or asks you once and **saves it** (readable only by you) in `~/.browserstack-local/access_key`
+- **Asks for your Access Key every run** (or reads `BROWSERSTACK_ACCESS_KEY`). It only offers to save it (readable only by you, in `~/.browserstack-local/access_key`) if you answer `y`; reuse it with `--saved-key`
 - Starts the tunnel and tells you when it is **connected**
 - **Stops the tunnel** on `Ctrl + C` or when the window closes
 - On failure, shows the log and the command to wipe and restart
@@ -56,7 +56,14 @@ pkill -9 -f BrowserStackLocal; ~/Downloads/browserstack-local.sh
 - Keep Terminal open while scanning, and press `Ctrl + C` when done
 - Turn on **Local Testing** in Website Scanner
 
-## Reset the saved Access Key
+## Clear a saved Access Key / start from zero
 ```bash
-rm ~/.browserstack-local/access_key
+rm -rf ~/.browserstack-local ~/.browserstack
+~/Downloads/browserstack-local.sh
+```
+Removes the saved key and the downloaded binary, then starts fresh (asks for the key and downloads again).
+
+## Use a saved key (optional)
+```bash
+~/Downloads/browserstack-local.sh --saved-key
 ```
