@@ -67,3 +67,34 @@ Removes the saved key and the downloaded binary, then starts fresh (asks for the
 ```bash
 ~/Downloads/browserstack-local.sh --saved-key
 ```
+
+## Useful commands (reference)
+**See the saved Access Key**
+```bash
+cat ~/.browserstack-local/access_key
+```
+
+**Delete the saved Access Key only**
+```bash
+rm ~/.browserstack-local/access_key
+```
+
+**Remove everything (saved key and downloaded binary)**
+```bash
+rm -rf ~/.browserstack-local ~/.browserstack
+```
+
+**Check no BrowserStack Local process is running** (no output means none)
+```bash
+pgrep -f BrowserStackLocal
+```
+
+**Stop all BrowserStack Local processes**
+```bash
+pkill -9 -f BrowserStackLocal
+```
+
+**Start with the saved key (skips the prompt)**
+```bash
+~/Downloads/browserstack-local.sh --saved-key
+```
